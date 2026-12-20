@@ -1,0 +1,102 @@
+@import "tailwindcss" source("../");
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  @apply m-0;
+  font-family: var(--font-body);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep iOS from auto-zooming when a field is focused. */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@theme {
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-ivory: oklch(0.975 0.014 88);
+  --color-cream: oklch(0.995 0.006 88);
+  --color-ink: oklch(0.27 0.03 160);
+  --color-ink-soft: oklch(0.46 0.03 160);
+  --color-felt: oklch(0.38 0.09 162);
+  --color-felt-deep: oklch(0.3 0.08 162);
+  --color-felt-soft: oklch(0.93 0.03 162);
+  --color-gold: oklch(0.72 0.13 82);
+  --color-gold-deep: oklch(0.58 0.12 78);
+  --color-gold-soft: oklch(0.94 0.045 88);
+  --color-line: oklch(0.89 0.02 88);
+  --color-danger: oklch(0.55 0.19 27);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Confetti pieces fall and fade; disabled for reduced motion. */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flame-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.35s ease-out;
+}
+
+.animate-flame {
+  animation: flame-pulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-flame {
+    animation: none;
+  }
+}

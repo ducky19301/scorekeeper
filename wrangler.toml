@@ -1,0 +1,21 @@
+# Scorekeeper shared rooms: Pages Functions + Workers KV.
+#
+# Production binding (no dashboard step needed): create the KV namespace
+# and bind it to the Pages project through the Cloudflare API — see
+# DEPLOYMENT.md for the exact calls. The Function reads env.SCOREKEEPER_KV.
+#
+# This file intentionally does NOT set pages_build_output_dir yet. Adding
+# that key makes this file the Pages project configuration, and the
+# placeholder namespace id below would then break production deploys.
+# Once the real namespace id is known, either:
+#   1. replace the id below and add:
+#        pages_build_output_dir = "dist/client"
+#      so deploys carry the binding from the repo, or
+#   2. leave this file for local development and keep the API/dashboard
+#      binding as the production source of truth.
+name = "scorekeeper"
+compatibility_date = "2026-12-19"
+
+[[kv_namespaces]]
+binding = "SCOREKEEPER_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

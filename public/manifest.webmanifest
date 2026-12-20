@@ -1,0 +1,25 @@
+{
+  "background_color": "#faf7ef",
+  "description": "A shared scoreboard for two favorite opponents: points, streaks, awards and loving trash talk. No login — just your link.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "/icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "name": "Scorekeeper",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "Scorekeeper",
+  "start_url": "/",
+  "theme_color": "#0b4f3a"
+}
